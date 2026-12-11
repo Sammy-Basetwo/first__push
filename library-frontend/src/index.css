@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* ---------- Design tokens (single source of truth) ---------- */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+
+  /* Brand */
+  --color-primary: #0f4c81;
+  --color-primary-dark: #0b3a63;
+  --color-accent: #d9b13b;
+  --color-accent-dark: #b8921f;
+  --color-ink: #1c1a16; /* hero card, chat button */
+
+  /* Surfaces */
+  --color-page: #f3f6fa;
+  --color-surface: #ffffff;
+  --color-line: #e5e9f0;
+
+  /* Text */
+  --color-fg: #111827;
+  --color-muted: #6b7280;
+  --color-subtle: #9ca3af; /* labels on dark */
+
+  /* Status */
+  --color-success-fg: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-warning-fg: #b45309;
+  --color-warning-bg: #fef3c7;
+  --color-danger-fg: #b91c1c;
+  --color-danger-bg: #fee2e2;
+  --color-danger-soft: #fef2f2; /* logout button background */
+
+  /* Icon tiles */
+  --color-tile-gray: #f1f3f7;
+  --color-tile-cream: #f8f1dc;
+}
+
+/* ---------- Base ---------- */
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-page);
+  color: var(--color-fg);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus ring in the primary color (accessibility) */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Shared utilities ---------- */
+/* Active nav item and primary buttons */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(
+    to right,
+    var(--color-primary-dark),
+    var(--color-primary)
+  );
+}
+
+/* Small uppercase stat labels, e.g. "AVAILABLE BALANCE" */
+@utility label-caps {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Big numbers */
+@utility stat-number {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+@utility page-title {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+@utility card-title {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* Subtle gold-tinted arc on the right side of the dark hero card */
+@utility hero-arc {
+  background-image: radial-gradient(
+    circle at 100% 50%,
+    rgb(217 177 59 / 0.05) 0,
+    rgb(217 177 59 / 0.05) 55%,
+    transparent 55%
+  );
+}
+
+/* Skeleton shimmer for loading states */
+@utility skeleton {
+  background-color: var(--color-tile-gray);
+  border-radius: 0.75rem;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
